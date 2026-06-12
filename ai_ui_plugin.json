@@ -1,0 +1,16 @@
+{
+    "name": "AI UI Generator Plugin",
+    "version": "1.0",
+    "description": "AI-powered UI generation plugin for Qt Designer",
+    "author": "AI Assistant",
+    "plugin": "ai_ui_plugin.py",
+    "widgets": [
+        {
+            "class": "AIUIGenerator",
+            "name": "AIUIGenerator",
+            "group": "AI Tools",
+            "icon": "",
+            "container": false
+        }
+    ]
+}

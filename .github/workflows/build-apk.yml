@@ -1,0 +1,31 @@
+name: Build BMS APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Install dependencies
+      run: |
+        sudo apt update
+        sudo apt install -y openjdk-17-jdk python3-pip python3-dev build-essential git
+        pip3 install --upgrade pip
+        pip3 install buildozer python-for-android
+    
+    - name: Build APK
+      run: |
+        cd android_bms
+        buildozer android debug
+    
+    - name: Upload APK
+      uses: actions/upload-artifact@v4
+      with:
+        name: bms-apk
+        path: android_bms/bin/*.apk
